@@ -3,7 +3,7 @@
    ========================================================================== */
 
 // Google Apps Script Web App URL (gas_history_code.txt をデプロイしたURLを貼ると全員で直近100戦を共有できます)
-const HISTORY_API_URL = "";
+const HISTORY_API_URL = "https://script.google.com/macros/s/AKfycbxqW7KvNZbpc6LReEyDA9QaBFic2b0NWLh03sPYUSs8mb7qQBJB692DxfzN-rsLRsFk/exec";
 
 // チャオチャオ専用の固定ランダム英数字トピック名 (ntfy.sh SSE + POST)
 const NTFY_TOPIC = "ciaociao-jungle-k9m4v7x2p8q5";

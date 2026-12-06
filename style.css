@@ -1128,6 +1128,11 @@ html, body {
   backdrop-filter: blur(5px);
 }
 
+#modal-rules,
+#modal-history {
+  z-index: 65;
+}
+
 .modal-sheet {
   width: 100%;
   max-width: 410px;

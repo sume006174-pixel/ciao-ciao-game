@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="チャオチャオ" />
+  <meta name="theme-color" content="#0f2e1e" />
+  <title>チャオチャオ (Ciao, Ciao...) - オンライン対戦</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+
+    <!-- ==================== TITLE SCREEN ==================== -->
+    <section id="screen-title" class="screen active" aria-label="タイトル画面">
+      <div class="jungle-backdrop" aria-hidden="true">
+        <svg viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice" class="title-bg-svg">
+          <defs>
+            <linearGradient id="tSky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0b2818"/>
+              <stop offset="48%" stop-color="#144528"/>
+              <stop offset="78%" stop-color="#0b3447"/>
+              <stop offset="100%" stop-color="#061e2e"/>
+            </linearGradient>
+            <radialGradient id="tSun" cx="50%" cy="22%" r="48%">
+              <stop offset="0%" stop-color="#ffe787" stop-opacity="0.32"/>
+              <stop offset="100%" stop-color="#ffe787" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="390" height="844" fill="url(#tSky)"/>
+          <rect width="390" height="844" fill="url(#tSun)"/>
+          <!-- Silhouette vines & ferns -->
+          <path d="M-10 110 Q75 40 165 75 Q95 140 -10 190 Z" fill="#185c34" opacity="0.72"/>
+          <path d="M400 95 Q310 25 225 78 Q305 140 400 185 Z" fill="#144d2b" opacity="0.72"/>
+          <path d="M-10 670 Q90 610 175 680 Q85 735 -10 780 Z" fill="#0d3d22" opacity="0.65"/>
+          <path d="M400 660 Q300 605 215 675 Q305 740 400 790 Z" fill="#0d3d22" opacity="0.65"/>
+          <!-- Distant swaying rope bridge silhouette -->
+          <path d="M-10 530 Q195 605 400 515" fill="none" stroke="#5b3416" stroke-width="10" opacity="0.45"/>
+          <path d="M-10 500 Q195 572 400 485" fill="none" stroke="#855124" stroke-width="3" opacity="0.45"/>
+          <!-- Swamp glow -->
+          <ellipse cx="195" cy="760" rx="185" ry="48" fill="#1479a3" opacity="0.32"/>
+          <ellipse cx="195" cy="760" rx="115" ry="22" fill="none" stroke="#7be0ff" stroke-width="2" opacity="0.35"/>
+        </svg>
+      </div>
+
+      <div class="title-content">
+        <div class="title-top-utils">
+          <button id="btn-title-rules" class="icon-pill-btn" type="button" aria-label="ルール説明">📖 ルール</button>
+          <button id="btn-title-mute" class="icon-pill-btn" type="button" aria-label="サウンド切替">🔊 ON</button>
+        </div>
+
+        <header class="title-hero">
+          <div class="title-emblem" aria-hidden="true">
+            <svg viewBox="0 0 180 96" class="emblem-svg">
+              <defs>
+                <linearGradient id="ePlank" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#d59452"/>
+                  <stop offset="100%" stop-color="#7d4719"/>
+                </linearGradient>
+              </defs>
+              <!-- Mini bridge & explorers -->
+              <path d="M10 68 Q90 88 170 68" fill="none" stroke="#613612" stroke-width="12" stroke-linecap="round"/>
+              <path d="M14 66 Q90 85 166 66" fill="none" stroke="url(#ePlank)" stroke-width="7" stroke-linecap="round"/>
+              <!-- Red pawn -->
+              <g transform="translate(52 46)">
+                <path d="M-11 22 C-9 8 -6 3 0 3 C6 3 9 8 11 22 Z" fill="#e63946" stroke="#5e0d15" stroke-width="2"/>
+                <circle cx="0" cy="-4" r="9.5" fill="#ff5a67" stroke="#5e0d15" stroke-width="2"/>
+                <ellipse cx="0" cy="-11" rx="14" ry="4" fill="#eed095" stroke="#7a531c" stroke-width="1.8"/>
+                <path d="M-8 -11 C-7 -20 7 -20 8 -11 Z" fill="#f7e2b3" stroke="#7a531c" stroke-width="1.8"/>
+              </g>
+              <!-- Blue pawn -->
+              <g transform="translate(90 50)">
+                <path d="M-11 22 C-9 8 -6 3 0 3 C6 3 9 8 11 22 Z" fill="#2b7fff" stroke="#0d2c63" stroke-width="2"/>
+                <circle cx="0" cy="-4" r="9.5" fill="#5aa0ff" stroke="#0d2c63" stroke-width="2"/>
+                <ellipse cx="0" cy="-11" rx="14" ry="4" fill="#eed095" stroke="#7a531c" stroke-width="1.8"/>
+                <path d="M-8 -11 C-7 -20 7 -20 8 -11 Z" fill="#f7e2b3" stroke="#7a531c" stroke-width="1.8"/>
+              </g>
+              <!-- Yellow pawn -->
+              <g transform="translate(128 46)">
+                <path d="M-11 22 C-9 8 -6 3 0 3 C6 3 9 8 11 22 Z" fill="#f4b400" stroke="#6e4b00" stroke-width="2"/>
+                <circle cx="0" cy="-4" r="9.5" fill="#ffd24d" stroke="#6e4b00" stroke-width="2"/>
+                <ellipse cx="0" cy="-11" rx="14" ry="4" fill="#eed095" stroke="#7a531c" stroke-width="1.8"/>
+                <path d="M-8 -11 C-7 -20 7 -20 8 -11 Z" fill="#f7e2b3" stroke="#7a531c" stroke-width="1.8"/>
+              </g>
+            </svg>
+          </div>
+          <p class="title-sub-en">BLUFFING JUNGLE BOARD GAME</p>
+          <h1 class="title-logo">チャオチャオ</h1>
+          <p class="title-sub-jp">Ciao, Ciao... — 2〜4人オンライン対戦</p>
+        </header>
+
+        <div class="wood-card title-form-card">
+          <label for="input-player-name" class="field-label">探検家のなまえ</label>
+          <input
+            id="input-player-name"
+            type="text"
+            class="name-input"
+            maxlength="10"
+            placeholder="なまえを入力（例：たろう）"
+            autocomplete="nickname"
+          />
+
+          <div class="title-actions">
+            <button id="btn-create-room" class="btn btn-gold btn-lg" type="button">
+              <span class="btn-icon">👑</span>
+              <span class="btn-text">
+                <strong>部屋をつくる</strong>
+                <small>ホストとしてメンバーを待つ</small>
+              </span>
+            </button>
+
+            <button id="btn-join-room" class="btn btn-emerald btn-lg" type="button">
+              <span class="btn-icon">🙋</span>
+              <span class="btn-text">
+                <strong>部屋に入る</strong>
+                <small>ホストの部屋へすぐ合流</small>
+              </span>
+            </button>
+
+            <button id="btn-open-history" class="btn btn-wood btn-md" type="button">
+              ⚔️ 対戦戦歴（100戦）
+            </button>
+          </div>
+        </div>
+
+        <p class="title-footnote">ウソを見破って谷底へ落とせ！公式ルール完全再現</p>
+      </div>
+    </section>
+
+    <!-- ==================== LOBBY SCREEN ==================== -->
+    <section id="screen-lobby" class="screen" aria-label="待機ロビー">
+      <div class="lobby-content">
+        <header class="lobby-header">
+          <div class="lobby-title-row">
+            <span id="lobby-role-badge" class="role-badge">👑 ホスト</span>
+            <span id="lobby-conn-badge" class="conn-badge">● 接続中</span>
+          </div>
+          <h2 class="lobby-heading">探検隊ロビー</h2>
+          <p id="lobby-status-text" class="lobby-status-text">参加者の合流を待っています…</p>
+        </header>
+
+        <div class="wood-card lobby-members-card">
+          <div class="members-header">
+            <span>参加メンバー</span>
+            <span id="lobby-member-count" class="member-count-pill">1 / 4人</span>
+          </div>
+          <ul id="lobby-member-list" class="member-list"></ul>
+          <p class="lobby-hint">※ 2〜4人で対戦できます（時計回り順で手番が回ります）</p>
+        </div>
+
+        <div class="lobby-footer-actions">
+          <button id="btn-start-game" class="btn btn-gold btn-lg hidden" type="button" disabled>
+            🎮 ゲームスタート！
+          </button>
+          <div id="guest-wait-banner" class="wait-pill hidden">
+            ⏳ ホストの開始を待っています…
+          </div>
+
+          <div class="lobby-util-row">
+            <button id="btn-lobby-reset" class="btn btn-wood btn-sm" type="button">🔄 通信リセット</button>
+            <button id="btn-lobby-rules" class="btn btn-wood btn-sm" type="button">📖 ルール</button>
+            <button id="btn-lobby-home" class="btn btn-danger-outline btn-sm" type="button">🏠 トップに戻る</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== GAME SCREEN ==================== -->
+    <section id="screen-game" class="screen" aria-label="対戦画面">
+      <!-- Top HUD -->
+      <header class="game-topbar">
+        <div class="topbar-left">
+          <span id="game-conn-dot" class="conn-dot online" title="通信状態"></span>
+          <span id="game-turn-label" class="turn-pill">Turn 1</span>
+        </div>
+        <div class="topbar-right">
+          <button id="btn-game-mute" class="hud-icon-btn" type="button" aria-label="ミュート切替">🔊</button>
+          <button id="btn-game-rules" class="hud-icon-btn" type="button" aria-label="ルール説明">📖</button>
+          <button id="btn-game-menu" class="hud-icon-btn" type="button" aria-label="メニュー">☰</button>
+        </div>
+      </header>
+
+      <!-- Player Status Bar -->
+      <div id="player-bar" class="player-bar" aria-label="プレイヤー状況"></div>
+
+      <!-- Jungle & Suspension Bridge Board Stage -->
+      <main id="board-stage" class="board-stage">
+        <svg id="board-svg" class="board-svg" viewBox="0 0 390 450" preserveAspectRatio="xMidYMid meet" aria-label="チャオチャオ ボード"></svg>
+
+        <!-- Dramatic Dice Cup & Reveal Overlay -->
+        <div id="cup-overlay" class="cup-overlay hidden" aria-live="polite">
+          <div class="cup-card">
+            <div id="cup-visual" class="cup-visual"></div>
+            <div id="cup-caption" class="cup-caption"></div>
+          </div>
+        </div>
+
+        <!-- Floating Quick Stamps Layer -->
+        <div id="stamp-layer" class="stamp-layer" aria-live="polite"></div>
+      </main>
+
+      <!-- Bottom Action Dock -->
+      <footer id="control-dock" class="control-dock">
+        <div id="stamp-bar" class="stamp-bar" aria-label="スタンプ送信">
+          <button class="stamp-btn" data-stamp="信じて！" type="button">信じて！</button>
+          <button class="stamp-btn" data-stamp="4出たわ〜" type="button">4出たわ〜</button>
+          <button class="stamp-btn" data-stamp="怪しい…" type="button">怪しい…</button>
+          <button class="stamp-btn" data-stamp="チャオチャオ！" type="button">チャオチャオ！</button>
+          <button class="stamp-btn" data-stamp="本当だって！" type="button">本当だって！</button>
+          <button class="stamp-btn" data-stamp="汗💦" type="button">汗💦</button>
+        </div>
+
+        <div id="phase-banner" class="phase-banner">準備中…</div>
+        <div id="action-panel" class="action-panel"></div>
+      </footer>
+    </section>
+
+    <!-- ==================== RULES MODAL ==================== -->
+    <div id="modal-rules" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="rules-title">
+      <div class="modal-sheet wood-card">
+        <div class="modal-header">
+          <h3 id="rules-title">📖 チャオチャオ 公式ルール</h3>
+          <button class="modal-close-btn" data-close-modal="modal-rules" type="button" aria-label="閉じる">✕</button>
+        </div>
+        <div class="modal-scroll-body" data-scrollable="true">
+          <div class="rule-block">
+            <h4>🎯 ゲームの目的（勝利条件）</h4>
+            <p>誰よりも早く<strong>自分の探検家コマを3個ゴール</strong>させたら即座に優勝！</p>
+            <p>全員のコマ（橋＋控え）が尽きた場合は、<strong>ゴール数が多い人</strong>の勝ち。同数なら<strong>ゴール階段（①〜⑧）の数字合計が大きい人</strong>の勝ちです。</p>
+          </div>
+          <div class="rule-block">
+            <h4>🎲 準備と特殊ダイス</h4>
+            <p>各プレイヤーは自分の色のコマを<strong>7個</strong>持ち、1個をスタート地点（0）に置きます（控え6個）。ゴールまたは落下したら、控えがある限り即座にスタートへ補充されます。</p>
+            <p>筒の中の特殊ダイスは <strong>「1・2・3・4・×・×」</strong> の6面。振った本人にだけこっそり出目が見えます。</p>
+          </div>
+          <div class="rule-block">
+            <h4>🗣️ 宣言とダウト（時計回り）</h4>
+            <p>手番の人は <strong>1〜4</strong> のいずれかを宣言します。本当でもウソでもOKですが、<strong>「×」が出たときは必ず1〜4のウソ</strong>を宣言します。</p>
+            <p>左隣から時計回りに1人ずつ<strong>「✅ 信じる」</strong>か<strong>「🫵 ウソだ！（ダウト！）」</strong>を選びます。</p>
+            <ul>
+              <li><strong>全員が信じた：</strong>出目は秘密のまま、宣言した歩数だけ前進！（9歩以上でゴール階段の空いている最小番号①〜⑧へ）</li>
+              <li><strong>誰かが「ウソだ！」：</strong>即座に筒をオープン！
+                <ul>
+                  <li><strong>ウソだった（×または違う数字）：</strong>宣言した人のコマが「チャオチャオ〜！」と谷底へ落下！見破った人のコマが宣言歩数ぶん前進！</li>
+                  <li><strong>ホントだった（出目と一致）：</strong>ダウトした人のコマが谷底へ落下！宣言した人のコマが宣言歩数ぶん前進！</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+          <div class="rule-block">
+            <h4>⚡ コマが尽きたときの公式補足ルール</h4>
+            <p>橋の上＋控えコマが0個になったプレイヤーは自分の手番をスキップします。</p>
+            <p>ただし<strong>ゴール階段に自分のコマが1個以上ある場合</strong>、ゴール済みコマを賭けて「ウソだ！」を宣言できます（失敗するとゴール階段の<strong>最大番号の自分のコマを1個失います</strong>／成功すれば相手を落とせます）。ゴール済みも0個なら完全観戦です。</p>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-gold btn-md" data-close-modal="modal-rules" type="button">わかった！</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== HISTORY MODAL ==================== -->
+    <div id="modal-history" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="history-title">
+      <div class="modal-sheet wood-card">
+        <div class="modal-header">
+          <h3 id="history-title">⚔️ 対戦戦歴（直近100戦）</h3>
+          <button class="modal-close-btn" data-close-modal="modal-history" type="button" aria-label="閉じる">✕</button>
+        </div>
+        <div class="history-toolbar">
+          <span id="history-sync-status" class="history-sync-badge">ローカル保存</span>
+          <button id="btn-refresh-history" class="btn btn-wood btn-xs" type="button">🔄 更新</button>
+        </div>
+        <div id="history-list-scroll" class="modal-scroll-body history-scroll" data-scrollable="true">
+          <div id="history-standings" class="history-standings"></div>
+          <div id="history-matches" class="history-matches"></div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-wood btn-md" data-close-modal="modal-history" type="button">閉じる</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== GAME MENU MODAL ==================== -->
+    <div id="modal-menu" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="menu-title">
+      <div class="modal-sheet wood-card modal-compact">
+        <div class="modal-header">
+          <h3 id="menu-title">⚙️ メニュー</h3>
+          <button class="modal-close-btn" data-close-modal="modal-menu" type="button" aria-label="閉じる">✕</button>
+        </div>
+        <div class="menu-stack">
+          <button id="btn-menu-reset" class="btn btn-emerald btn-md" type="button">🔄 通信リセット（最新状態に同期）</button>
+          <button id="btn-menu-rules" class="btn btn-wood btn-md" type="button">📖 公式ルールを見る</button>
+          <button id="btn-menu-history" class="btn btn-wood btn-md" type="button">⚔️ 対戦戦歴（100戦）</button>
+          <div id="menu-home-confirm" class="confirm-box hidden">
+            <p>対戦を離れてトップ画面に戻りますか？</p>
+            <div class="confirm-row">
+              <button id="btn-confirm-home-yes" class="btn btn-danger btn-sm" type="button">戻る</button>
+              <button id="btn-confirm-home-no" class="btn btn-wood btn-sm" type="button">キャンセル</button>
+            </div>
+          </div>
+          <button id="btn-menu-home" class="btn btn-danger-outline btn-md" type="button">🏠 トップに戻る</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== RESULT MODAL ==================== -->
+    <div id="modal-result" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="result-title">
+      <div class="modal-sheet wood-card result-sheet">
+        <div class="result-trophy" aria-hidden="true">👑</div>
+        <h3 id="result-title" class="result-title">ゲーム終了！</h3>
+        <p id="result-subtitle" class="result-subtitle"></p>
+        <div id="result-table-wrap" class="modal-scroll-body result-scroll" data-scrollable="true"></div>
+        <div class="result-actions">
+          <button id="btn-rematch" class="btn btn-gold btn-lg hidden" type="button">🔁 もう1回遊ぶ（ロビーへ）</button>
+          <div id="result-guest-wait" class="wait-pill hidden">⏳ ホストが「もう1回遊ぶ」を押すのを待っています…</div>
+          <div class="result-sub-row">
+            <button id="btn-result-history" class="btn btn-wood btn-sm" type="button">⚔️ 戦歴を見る</button>
+            <button id="btn-result-home" class="btn btn-danger-outline btn-sm" type="button">🏠 トップへ</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TOAST CONTAINER ==================== -->
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+  </div>
+
+  <script src="./audio.js"></script>
+  <script src="./board.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

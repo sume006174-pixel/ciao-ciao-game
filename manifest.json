@@ -1,0 +1,18 @@
+{
+  "name": "チャオチャオ (Ciao, Ciao...)",
+  "short_name": "チャオチャオ",
+  "description": "2〜4人で遊ぶ名作ブラフボードゲーム『チャオチャオ』オンライン対戦版",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b2416",
+  "theme_color": "#0f2e1e",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

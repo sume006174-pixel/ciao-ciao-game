@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#134e2a"/>
+      <stop offset="60%" stop-color="#0a2917"/>
+      <stop offset="100%" stop-color="#0b3b5c"/>
+    </linearGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#c98a4b"/>
+      <stop offset="100%" stop-color="#7c471b"/>
+    </linearGradient>
+    <linearGradient id="pawn" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ff6b6b"/>
+      <stop offset="100%" stop-color="#b81d2a"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="110" fill="url(#bg)"/>
+  <!-- Tropical leaves -->
+  <path d="M0 140 Q90 60 190 95 Q110 155 0 210 Z" fill="#1e7d43" opacity="0.85"/>
+  <path d="M512 120 Q415 55 330 105 Q410 165 512 200 Z" fill="#1b6b3a" opacity="0.85"/>
+  <!-- Swamp ripples -->
+  <ellipse cx="256" cy="425" rx="165" ry="38" fill="#1e88b8" opacity="0.5"/>
+  <ellipse cx="256" cy="425" rx="108" ry="22" fill="none" stroke="#8be4ff" stroke-width="6" opacity="0.65"/>
+  <!-- Bridge planks -->
+  <g transform="rotate(-10 256 300)">
+    <rect x="64" y="290" width="384" height="52" rx="12" fill="url(#wood)" stroke="#4d2a0d" stroke-width="8"/>
+    <line x1="160" y1="290" x2="160" y2="342" stroke="#4d2a0d" stroke-width="6"/>
+    <line x1="256" y1="290" x2="256" y2="342" stroke="#4d2a0d" stroke-width="6"/>
+    <line x1="352" y1="290" x2="352" y2="342" stroke="#4d2a0d" stroke-width="6"/>
+  </g>
+  <!-- Wooden explorer pawn -->
+  <g transform="translate(256 198)">
+    <ellipse cx="0" cy="96" rx="54" ry="16" fill="#000" opacity="0.35"/>
+    <path d="M-42 90 C-36 30 -24 10 0 10 C24 10 36 30 42 90 Z" fill="url(#pawn)" stroke="#590c14" stroke-width="7"/>
+    <circle cx="0" cy="-22" r="36" fill="url(#pawn)" stroke="#590c14" stroke-width="7"/>
+    <!-- Explorer hat -->
+    <ellipse cx="0" cy="-46" rx="50" ry="14" fill="#e6c280" stroke="#704d19" stroke-width="6"/>
+    <path d="M-30 -48 C-28 -80 28 -80 30 -48 Z" fill="#f3d8a0" stroke="#704d19" stroke-width="6"/>
+    <!-- Eyes -->
+    <circle cx="-11" cy="-20" r="4.5" fill="#fff"/>
+    <circle cx="11" cy="-20" r="4.5" fill="#fff"/>
+    <circle cx="-10" cy="-20" r="2.2" fill="#222"/>
+    <circle cx="12" cy="-20" r="2.2" fill="#222"/>
+  </g>
+</svg>

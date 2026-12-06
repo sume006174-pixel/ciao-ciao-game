@@ -1,0 +1,141 @@
+/**
+ * ============================================================================
+ * チャオチャオ (Ciao, Ciao...) 対戦戦歴共有用 Google Apps Script
+ * ============================================================================
+ * 【セットアップ手順】
+ * 1. Googleスプレッドシートを新規作成する
+ * 2. メニュー「拡張機能」→「Apps Script」を開く
+ * 3. このファイルの中身をすべて貼り付けて保存する
+ * 4. 右上「デプロイ」→「新しいデプロイ」→ 種類「ウェブアプリ」を選択
+ *    - 次のユーザーとして実行：自分
+ *    - アクセスできるユーザー：全員
+ * 5. 発行された「ウェブアプリURL」をコピーし、
+ *    app.js 先頭の `const HISTORY_API_URL = "";` に貼り付ける
+ * ============================================================================
+ */
+
+const SHEET_NAME = 'CiaoCiaoHistory';
+const MAX_RECORDS = 100;
+const HEADERS = [
+  'matchId',
+  'playedAt',
+  'playerCount',
+  'isDraw',
+  'winnerLabel',
+  'resultsJson',
+  'savedTimestamp'
+];
+
+function getOrCreateSheet_() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sheet = ss.getSheetByName(SHEET_NAME);
+  if (!sheet) {
+    sheet = ss.insertSheet(SHEET_NAME);
+  }
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(HEADERS);
+    sheet.getRange(1, 1, 1, HEADERS.length).setFontWeight('bold');
+    sheet.setFrozenRows(1);
+  }
+  return sheet;
+}
+
+function jsonResponse_(obj) {
+  return ContentService
+    .createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+/**
+ * GET: 最新100戦の対戦戦歴を取得して返す
+ */
+function doGet() {
+  try {
+    const sheet = getOrCreateSheet_();
+    const lastRow = sheet.getLastRow();
+    if (lastRow <= 1) {
+      return jsonResponse_({ ok: true, matches: [] });
+    }
+
+    const values = sheet.getRange(2, 1, lastRow - 1, HEADERS.length).getValues();
+    const matches = [];
+
+    for (let i = values.length - 1; i >= 0; i--) {
+      const row = values[i];
+      if (!row[0]) continue;
+      let results = [];
+      try {
+        results = JSON.parse(row[5] || '[]');
+      } catch (_) {}
+
+      matches.push({
+        matchId: String(row[0]),
+        playedAt: String(row[1]),
+        playerCount: Number(row[2] || results.length),
+        isDraw: row[3] === true || row[3] === 'TRUE' || row[3] === 'true',
+        winnerLabel: String(row[4] || ''),
+        results: results
+      });
+
+      if (matches.length >= MAX_RECORDS) break;
+    }
+
+    return jsonResponse_({ ok: true, matches: matches });
+  } catch (err) {
+    return jsonResponse_({ ok: false, error: String(err) });
+  }
+}
+
+/**
+ * POST: 対戦結果を1戦保存（matchId重複防止・最新100戦のみ自動維持）
+ */
+function doPost(e) {
+  const lock = LockService.getScriptLock();
+  try {
+    lock.waitLock(10000);
+    const sheet = getOrCreateSheet_();
+    const raw = (e && e.postData && e.postData.contents) ? e.postData.contents : '{}';
+    const data = JSON.parse(raw);
+
+    const matchId = String(data.matchId || '').trim();
+    if (!matchId) {
+      return jsonResponse_({ ok: false, error: 'matchId is required' });
+    }
+
+    // matchId による重複保存チェック
+    const lastRow = sheet.getLastRow();
+    if (lastRow > 1) {
+      const existingIds = sheet.getRange(2, 1, lastRow - 1, 1).getValues();
+      for (let i = 0; i < existingIds.length; i++) {
+        if (String(existingIds[i][0]) === matchId) {
+          return jsonResponse_({ ok: true, duplicate: true, matchId: matchId });
+        }
+      }
+    }
+
+    const row = [
+      matchId,
+      String(data.playedAt || ''),
+      Number(data.playerCount || (Array.isArray(data.results) ? data.results.length : 0)),
+      Boolean(data.isDraw),
+      String(data.winnerLabel || ''),
+      JSON.stringify(Array.isArray(data.results) ? data.results : []),
+      new Date().toISOString()
+    ];
+
+    sheet.appendRow(row);
+
+    // 最新100戦を超えた古い行を削除
+    const updatedLastRow = sheet.getLastRow();
+    const dataRows = updatedLastRow - 1;
+    if (dataRows > MAX_RECORDS) {
+      sheet.deleteRows(2, dataRows - MAX_RECORDS);
+    }
+
+    return jsonResponse_({ ok: true, saved: true, matchId: matchId });
+  } catch (err) {
+    return jsonResponse_({ ok: false, error: String(err) });
+  } finally {
+    try { lock.releaseLock(); } catch (_) {}
+  }
+}
